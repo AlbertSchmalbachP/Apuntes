@@ -88,7 +88,6 @@ public class OperacionesClubes {
         try (Connection con = Conexion.abrir()) {
             con.setAutoCommit(false);
             try {
-                long ultimoId;
                 int origen, destino;
                 BigDecimal importe;
                 try (PreparedStatement st = con.prepareStatement(
