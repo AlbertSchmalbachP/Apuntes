@@ -82,7 +82,8 @@ public class OperacionesClubes {
             }
         }
     }
-
+    
+    //* EJERCICIO 1
     public boolean deshacerUltimoMovimiento(long idMovimiento) throws SQLException {
         try (Connection con = Conexion.abrir()) {
             con.setAutoCommit(false);
@@ -140,7 +141,129 @@ public class OperacionesClubes {
         }
     }
 
-    public void ficharJugador() {
-        // TODO
+    public long obtenerUltimoMovimientoId() throws SQLException {
+        try (Connection con = Conexion.abrir();
+                PreparedStatement st = con.prepareStatement(
+                        "SELECT MAX(id) FROM movimiento");
+                ResultSet rs = st.executeQuery()) {
+            if (rs.next()) {
+                long id = rs.getLong(1);
+                if (!rs.wasNull())
+                    return id;
+            }
+            throw new SQLException("No hay movimientos");
+        }
+    }
+
+    //* EJERCICIO 2
+    public void ficharJugador(int jugadorId, BigDecimal coste) throws SQLException {
+        if (coste == null || coste.signum() <= 0) {
+            throw new IllegalArgumentException("Coste no válido");
+        }
+
+        try (Connection con = Conexion.abrir()) {
+            con.setAutoCommit(false);
+            try {
+                int clubId = obtenerClubDeJugador(con, jugadorId);
+
+                try (PreparedStatement st = con.prepareStatement(
+                        "UPDATE club SET presupuesto = presupuesto - ? " +
+                                "WHERE id = ? AND presupuesto >= ?")) {
+                    st.setBigDecimal(1, coste);
+                    st.setInt(2, clubId);
+                    st.setBigDecimal(3, coste);
+                    if (st.executeUpdate() != 1)
+                        throw new SQLException("Presupuesto insuficiente para el fichaje");
+                }
+                try (PreparedStatement st = con.prepareStatement(
+                        "INSERT INTO fichaje(jugador_id, club_id, coste) VALUES (?, ?, ?)")) {
+                    st.setInt(1, jugadorId);
+                    st.setInt(2, clubId);
+                    st.setBigDecimal(3, coste);
+                    st.executeUpdate();
+                }
+                con.commit();
+            } catch (SQLException | RuntimeException e) {
+                try {
+                    con.rollback();
+                } catch (SQLException error) {
+                    e.addSuppressed(error);
+                }
+                throw e;
+            }
+        }
+    }
+
+    private int obtenerClubDeJugador(Connection con, int jugadorId) throws SQLException {
+        try (PreparedStatement st = con.prepareStatement(
+                "SELECT club_id FROM jugador WHERE id = ?")) {
+            st.setInt(1, jugadorId);
+            try (ResultSet rs = st.executeQuery()) {
+                if (!rs.next())
+                    throw new SQLException("No existe el jugador " + jugadorId);
+                return rs.getInt(1);
+            }
+        }
+    }
+
+    public int obtenerClubDeJugador(int jugadorId) throws SQLException {
+        try (Connection con = Conexion.abrir()) {
+            return obtenerClubDeJugador(con, jugadorId);
+        }
+    }
+
+    //* EJERCICIO 3
+    public BigDecimal presupuestoTotalPorCiudad(String ciudad) throws SQLException {
+        try (Connection con = Conexion.abrir();
+                PreparedStatement st = con.prepareStatement(
+                        "SELECT SUM(presupuesto) FROM club WHERE ciudad = ?")) {
+            st.setString(1, ciudad);
+            try (ResultSet rs = st.executeQuery()) {
+                rs.next();
+                // SUM devuelve NULL si no hay filas
+                BigDecimal total = rs.getBigDecimal(1);
+                return total == null ? BigDecimal.ZERO : total;
+            }
+        }
+    }
+
+    //* EJERCICIO 4
+    public int contarClubesPorCiudad(String ciudad) throws SQLException {
+        try (Connection con = Conexion.abrir();
+                CallableStatement st = con.prepareCall(
+                        "{call contar_clubes_ciudad(?, ?)}")) {
+            st.setString(1, ciudad);
+            st.registerOutParameter(2, Types.INTEGER);
+            st.execute();
+            return st.getInt(2);
+        }
+    }
+
+    //* EJERCICIO 5
+    public void transferirConFalloIntermedio(int origenId, int destinoId,
+            BigDecimal importe) throws SQLException {
+        try (Connection con = Conexion.abrir()) {
+            con.setAutoCommit(false);
+            try {
+                try (PreparedStatement st = con.prepareStatement(
+                        "UPDATE club SET presupuesto = presupuesto - ? " +
+                                "WHERE id = ? AND presupuesto >= ?")) {
+                    st.setBigDecimal(1, importe);
+                    st.setInt(2, origenId);
+                    st.setBigDecimal(3, importe);
+                    if (st.executeUpdate() != 1)
+                        throw new SQLException("Origen inexistente o saldo insuficiente");
+                }
+                // Fallo forzado: el descuento anterior aún no está confirmado
+                throw new SQLException("Fallo forzado antes del commit");
+            } catch (SQLException | RuntimeException e) {
+                try {
+                    con.rollback();
+                } catch (SQLException error) {
+                    e.addSuppressed(error);
+                }
+                throw e;
+            }
+        }
     }
 }
