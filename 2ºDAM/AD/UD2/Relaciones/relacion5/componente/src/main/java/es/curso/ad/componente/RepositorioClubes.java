@@ -9,4 +9,10 @@ public interface RepositorioClubes {
     List<Club> listar() throws SQLException;
 
     Optional<Club> buscar(int id) throws SQLException;
+
+    Optional<List<Club>> buscarPorCiudad(String ciudad) throws SQLException;
+
+    boolean crearClub(Club club) throws SQLException;
+
+    boolean borrarClub(int id) throws SQLException;
 }

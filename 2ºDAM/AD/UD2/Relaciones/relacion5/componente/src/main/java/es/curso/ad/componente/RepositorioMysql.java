@@ -51,4 +51,19 @@ public class RepositorioMysql implements RepositorioClubes {
         return new Club(filas.getInt("id"),
                 filas.getString("nombre"), filas.getString("ciudad"));
     }
+
+    @Override
+    public Optional<List<Club>> buscarPorCiudad(String ciudad) throws SQLException {
+        
+    }
+
+    @Override
+    public boolean crearClub(Club club) throws SQLException {
+
+    }
+
+    @Override
+    public boolean borrarClub(int id) throws SQLException {
+        
+    }
 }
