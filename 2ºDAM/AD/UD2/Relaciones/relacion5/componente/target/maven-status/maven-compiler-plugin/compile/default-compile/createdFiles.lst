@@ -1,3 +1,4 @@
 es\curso\ad\componente\Club.class
 es\curso\ad\componente\RepositorioClubes.class
 es\curso\ad\componente\RepositorioMysql.class
+main\java\es\curso\ad\componente\Main.class
