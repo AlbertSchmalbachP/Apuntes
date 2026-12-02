@@ -1,5 +1,6 @@
 package es.curso.ad.componente;
 
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
@@ -10,9 +11,7 @@ public interface RepositorioClubes {
 
     Optional<Club> buscar(int id) throws SQLException;
 
-    Optional<List<Club>> buscarPorCiudad(String ciudad) throws SQLException;
-
-    boolean crearClub(Club club) throws SQLException;
-
-    boolean borrarClub(int id) throws SQLException;
+    List<Club> clubesPorPresupuesto(BigDecimal minimo, BigDecimal maximo);
+    List<Jugador> listarPlantilla(int clubId);
+    List<MovimientoClub> historialMovimientos(int clubId);
 }

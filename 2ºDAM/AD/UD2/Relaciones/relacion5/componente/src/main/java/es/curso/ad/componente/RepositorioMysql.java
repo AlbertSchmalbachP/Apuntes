@@ -1,5 +1,7 @@
 package es.curso.ad.componente;
 
+import java.math.BigDecimal;
+import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -8,6 +10,8 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+
+import es.curso.ad.t02.Conexion;
 
 public class RepositorioMysql implements RepositorioClubes {
 
@@ -53,17 +57,5 @@ public class RepositorioMysql implements RepositorioClubes {
     }
 
     @Override
-    public Optional<List<Club>> buscarPorCiudad(String ciudad) throws SQLException {
-        
-    }
-
-    @Override
-    public boolean crearClub(Club club) throws SQLException {
-
-    }
-
-    @Override
-    public boolean borrarClub(int id) throws SQLException {
-        
-    }
+    
 }
