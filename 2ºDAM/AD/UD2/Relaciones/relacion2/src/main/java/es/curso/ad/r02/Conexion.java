@@ -1,4 +1,4 @@
-package es.curso.ad.t02;
+package es.curso.ad.r02;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
