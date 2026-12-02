@@ -13,6 +13,7 @@
         "views/pokestore_tag_views.xml",
         "views/pokestore_figure_views.xml",
         "views/pokestore_menus.xml",
+        "views/res_partner_views.xml"
     ],
     "application": True,
     "installable": True,

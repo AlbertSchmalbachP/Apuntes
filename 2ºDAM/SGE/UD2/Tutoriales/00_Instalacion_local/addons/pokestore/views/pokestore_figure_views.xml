@@ -12,6 +12,7 @@
                 <field name="price" />
                 <field name="stock" />
                 <field name="stock_value" />
+                <field name="proveedor_id"/>
             </list>
         </field>
     </record>

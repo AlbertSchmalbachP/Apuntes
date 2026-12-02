@@ -5,12 +5,12 @@
         <field name="model">res.partner</field>
         <field name="inherit_id" ref="base.view_partner_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//notebook" position="inside">
+            <xpath expr="//page[@name='internal_notes']" position="after">
                 <page string="PokeStore" name="pokestore">
                     <group string="PokeStore">
-                        <field name="collector_code"/>
-                        <field name="favorite_pokemon"/>
-                        <field name="collector_level"/>
+                        <field name="codigo_coleccionista"/>
+                        <field name="pokemon_favorito"/>
+                        <field name="nivel_coleccionista"/>
                     </group>
                 </page>
             </xpath>
