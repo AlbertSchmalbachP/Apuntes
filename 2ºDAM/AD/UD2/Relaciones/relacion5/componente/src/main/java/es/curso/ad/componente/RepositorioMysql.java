@@ -1,6 +1,8 @@
 package es.curso.ad.componente;
 
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -8,8 +10,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import es.curso.ad.t02.Conexion;
 
@@ -57,5 +61,9 @@ public class RepositorioMysql implements RepositorioClubes {
     }
 
     @Override
-    
+    public List<Club> clubesPorPresupuesto(BigDecimal minimo, BigDecimal maximo) throws SQLException {
+        List<Club> clubes = new ArrayList<>();
+        Set<Integer> ids = new HashSet<>();
+        
+    }
 }
