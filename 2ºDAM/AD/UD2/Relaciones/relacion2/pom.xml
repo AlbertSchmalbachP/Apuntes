@@ -5,7 +5,7 @@
          https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <groupId>es.curso.ad</groupId>
-  <artifactId>t02-transacciones</artifactId>
+  <artifactId>r02-transacciones</artifactId>
   <version>1.0-SNAPSHOT</version>
   <properties>
     <maven.compiler.release>17</maven.compiler.release>
@@ -24,7 +24,7 @@
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>exec-maven-plugin</artifactId>
         <version>3.5.0</version>
-        <configuration><mainClass>es.curso.ad.t02.Main</mainClass></configuration>
+        <configuration><mainClass>es.curso.ad.r02.Main</mainClass></configuration>
       </plugin>
     </plugins>
   </build>
