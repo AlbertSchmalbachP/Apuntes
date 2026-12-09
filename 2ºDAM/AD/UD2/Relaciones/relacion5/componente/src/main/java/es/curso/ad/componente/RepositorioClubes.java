@@ -5,8 +5,6 @@ import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
 
-import main.java.es.curso.ad.componente.Jugador;
-
 public interface RepositorioClubes {
 
     List<Club> listar() throws SQLException;
