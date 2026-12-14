@@ -4,7 +4,7 @@
     "summary": "Gestión de figuras coleccionables Pokémon",
     "category": "Sales",
     "license": "LGPL-3",
-    "depends": ["base"],
+    "depends": ["base", "sale", "crm"],
     "data": [
         "data/pokestore_collection_data.xml",
         "security/pokestore_security.xml",
