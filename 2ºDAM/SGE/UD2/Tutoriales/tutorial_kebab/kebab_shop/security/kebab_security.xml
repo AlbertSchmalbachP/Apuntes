@@ -1,4 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Grupos y reglas de registro. -->
+    <!-- Categoría para agrupar los grupos en Ajustes -->
+    <record id="module_category_kebab_shop" model="ir.module.category">
+        <field name="name">Kebab Shop</field>
+        <field name="sequence">100</field>
+    </record>
+
+    <!-- Empleado: hereda de Usuario interno y de Ventas (documentos propios) -->
+    <record id="group_kebab_employee" model="res.groups">
+        <field name="name">Empleado Kebab</field>
+        <field name="category_id" ref="module_category_kebab_shop"/>
+        <field name="implied_ids" eval="[
+            (4, ref('base.group_user')),
+            (4, ref('sales_team.group_sale_salesman')),
+        ]"/>
+    </record>
+
+    <!-- Responsable: hereda de Empleado Kebab y de Ventas (todos los documentos) -->
+    <record id="group_kebab_manager" model="res.groups">
+        <field name="name">Responsable Kebab</field>
+        <field name="category_id" ref="module_category_kebab_shop"/>
+        <field name="implied_ids" eval="[
+            (4, ref('group_kebab_employee')),
+            (4, ref('sales_team.group_sale_salesman_all_leads')),
+        ]"/>
+        <field name="users" eval="[
+            (4, ref('base.user_root')),
+            (4, ref('base.user_admin')),
+        ]"/>
+    </record>
 </odoo>
