@@ -1,4 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Grupos y reglas de registro. -->
+
+    <record id="module_category_kebab_shop" model="ir.module.category">
+        <field name="name">Kebab Shop</field>
+        <field name="sequence">100</field>
+    </record>
+
+    <record id="group_kebab_employee" model="res.groups">
+        <field name="name">Empleado Kebab</field>
+        <field name="category_id" ref="module_category_kebab_shop"/>
+        <field name="implied_ids" eval="[
+            (4, ref('base.group_user')),
+            (4, ref('sales_team.group_sale_salesman')),
+        ]"/>
+    </record>
+
+    <record id="group_kebab_manager" model="res.groups">
+        <field name="name">Responsable Kebab</field>
+        <field name="category_id" ref="module_category_kebab_shop"/>
+        <field name="implied_ids" eval="[
+            (4, ref('group_kebab_employee')),
+            (4, ref('sales_team.group_sale_salesman_all_leads')),
+            (4, ref('sales_team.group_sale_manager')),
+        ]"/>
+        <field name="users" eval="[
+            (4, ref('base.user_root')),
+            (4, ref('base.user_admin')),
+        ]"/>
+    </record>
+
+    <record id="kebab_order_rule_employee" model="ir.rule">
+        <field name="name">Kebab: empleado solo accede a sus encargos</field>
+        <field name="model_id" ref="model_kebab_order"/>
+        <field name="groups" eval="[(4, ref('group_kebab_employee'))]"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+
+    <record id="kebab_order_rule_manager" model="ir.rule">
+        <field name="name">Kebab: responsable accede a todos los encargos</field>
+        <field name="model_id" ref="model_kebab_order"/>
+        <field name="groups" eval="[(4, ref('group_kebab_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="kebab_order_line_rule_employee" model="ir.rule">
+        <field name="name">Kebab: empleado solo accede a líneas de sus encargos</field>
+        <field name="model_id" ref="model_kebab_order_line"/>
+        <field name="groups" eval="[(4, ref('group_kebab_employee'))]"/>
+        <field name="domain_force">[('order_id.create_uid', '=', user.id)]</field>
+    </record>
+
+    <record id="kebab_order_line_rule_manager" model="ir.rule">
+        <field name="name">Kebab: responsable accede a todas las líneas</field>
+        <field name="model_id" ref="model_kebab_order_line"/>
+        <field name="groups" eval="[(4, ref('group_kebab_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
 </odoo>

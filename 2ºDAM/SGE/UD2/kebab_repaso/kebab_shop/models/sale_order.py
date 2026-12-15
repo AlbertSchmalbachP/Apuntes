@@ -1,4 +1,11 @@
-from odoo import api, fields, models
+from odoo import fields, models
 
 
-# Ampliación de sale.order: origen del presupuesto.
+class SaleOrder(models.Model):
+    _inherit = "sale.order"
+
+    kebab_order_id = fields.Many2one(
+        "kebab.order",
+        string="Encargo Kebab Shop",
+        ondelete="restrict",
+    )

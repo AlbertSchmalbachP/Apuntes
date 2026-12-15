@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Menús de la aplicación. -->
+
+    <menuitem id="kebab_menu_root" name="Kebab Shop" sequence="50"
+              groups="kebab_shop.group_kebab_employee"/>
+
+    <menuitem id="kebab_menu_catalog" name="Carta" parent="kebab_menu_root" sequence="10"/>
+
+    <menuitem id="kebab_menu_products" name="Productos" parent="kebab_menu_catalog"
+              action="product_template_action_kebab_products" sequence="10"/>
+
+    <menuitem id="kebab_menu_menus" name="Menús" parent="kebab_menu_catalog"
+              action="product_template_action_kebab_menus" sequence="20"/>
+
+    <menuitem id="kebab_menu_orders" name="Encargos" parent="kebab_menu_root"
+              action="kebab_order_action" sequence="20"/>
+
 </odoo>
