@@ -10,4 +10,6 @@ class ResPartner(models.Model):
     # One2many inverso: al abrir un contacto se consultan los encargos que
     # apuntan a él. Las reglas de registro de kebab.order siguen limitando
     # qué encargos puede ver el usuario. La vista es de solo consulta.
-    kebab_order_ids = fields.One2many("kebab.order", "partner_id", string="Encargos Kebab Shop")
+    kebab_order_ids = fields.One2many(
+        "kebab.order", "partner_id", string="Encargos Kebab Shop"
+    )

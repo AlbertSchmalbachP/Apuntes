@@ -13,7 +13,10 @@ class KebabOrderLine(models.Model):
     # ondelete="cascade": al borrar el encargo, PostgreSQL elimina sus líneas.
     # No significa que el empleado pueda borrar el encargo: eso lo decide el ACL.
     order_id = fields.Many2one(
-        "kebab.order", string="Encargo", required=True, ondelete="cascade",
+        "kebab.order",
+        string="Encargo",
+        required=True,
+        ondelete="cascade",
     )
     # AMPLIACIÓN: product.template es la ficha general; product.product es la
     # variante vendible que utiliza sale.order.line. Aunque aquí no hay variantes
@@ -22,9 +25,15 @@ class KebabOrderLine(models.Model):
     # permite filtrar por el campo kebab_kind que añadimos a esa plantilla.
     # ondelete="restrict" evita borrar un producto que sigue referenciado.
     product_id = fields.Many2one(
-        "product.product", string="Producto", required=True, ondelete="restrict",
-        domain=[("active", "=", True), ("sale_ok", "=", True),
-                ("product_tmpl_id.kebab_kind", "in", ["main", "side", "drink", "menu"])],
+        "product.product",
+        string="Producto",
+        required=True,
+        ondelete="restrict",
+        domain=[
+            ("active", "=", True),
+            ("sale_ok", "=", True),
+            ("product_tmpl_id.kebab_kind", "in", ["main", "side", "drink", "menu"]),
+        ],
     )
     quantity = fields.Integer(string="Cantidad", required=True, default=1)
     # Es un Float normal, no related ni compute. Conserva el precio acordado
@@ -47,7 +56,9 @@ class KebabOrderLine(models.Model):
         # Expresión condicional de Python: valor_si_verdadero if condición else otro.
         # Si no se ha seleccionado producto, asigna 0; si existe, toma list_price
         # de su plantilla. Equivale a un if/else de varias líneas.
-        self.unit_price = self.product_id.product_tmpl_id.list_price if self.product_id else 0
+        self.unit_price = (
+            self.product_id.product_tmpl_id.list_price if self.product_id else 0
+        )
 
     # Comprobación de servidor, independiente del desplegable. Se validan
     # los campos cuando intervienen en create/write; no se controla un cambio
@@ -62,6 +73,12 @@ class KebabOrderLine(models.Model):
             # Guardamos el recordset relacionado en una variable para no repetir la ruta.
             # not in rechaza cualquier tipo que no sea uno de los cuatro de Kebab Shop.
             product = line.product_id
-            if (not product.active or not product.sale_ok
-                    or product.product_tmpl_id.kebab_kind not in ("main", "side", "drink", "menu")):
-                raise ValidationError("Selecciona un producto activo y vendible de Kebab Shop.")
+            if (
+                not product.active
+                or not product.sale_ok
+                or product.product_tmpl_id.kebab_kind
+                not in ("main", "side", "drink", "menu")
+            ):
+                raise ValidationError(
+                    "Selecciona un producto activo y vendible de Kebab Shop."
+                )

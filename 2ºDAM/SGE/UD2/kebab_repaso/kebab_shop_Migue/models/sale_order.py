@@ -11,7 +11,10 @@ class SaleOrder(models.Model):
     # restrict impide borrar el encargo si existe un presupuesto que lo referencia.
     # AMPLIACIÓN: copy=False evita arrastrar el enlace al duplicar un presupuesto.
     kebab_order_id = fields.Many2one(
-        "kebab.order", string="Encargo Kebab Shop", ondelete="restrict", copy=False,
+        "kebab.order",
+        string="Encargo Kebab Shop",
+        ondelete="restrict",
+        copy=False,
     )
 
     # Protege también frente a dos creaciones simultáneas del mismo presupuesto.
@@ -23,6 +26,9 @@ class SaleOrder(models.Model):
     # dos usuarios crean el presupuesto casi a la vez, la base rechaza el segundo.
     # No hay que ejecutar ALTER TABLE manualmente.
     _sql_constraints = [
-        ("kebab_order_unique", "unique(kebab_order_id)",
-         "El encargo ya tiene un presupuesto vinculado."),
+        (
+            "kebab_order_unique",
+            "unique(kebab_order_id)",
+            "El encargo ya tiene un presupuesto vinculado.",
+        ),
     ]
