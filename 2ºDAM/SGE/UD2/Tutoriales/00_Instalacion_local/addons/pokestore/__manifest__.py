@@ -14,7 +14,8 @@
         "views/pokestore_figure_views.xml",
         "views/pokestore_menus.xml",
         "views/res_partner_views.xml",
-        "views/crm_lead_sales.xml"
+        "views/sale_order_views.xml",
+        "views/crm_lead_views.xml"
     ],
     "application": True,
     "installable": True,
